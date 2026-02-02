@@ -1,0 +1,536 @@
+EMU8086 GENERATED LISTING. MACHINE CODE <- SOURCE.
+ 
+Arfa Coal Project.exe -- emu8086 assembler version: 4.08  
+ 
+[ 02/02/2026  --  18:27:47 ] 
+ 
+===================================================================================================
+[LINE]     LOC: MACHINE CODE                          SOURCE
+===================================================================================================
+ 
+[   1]        :                                       .model small
+[   2]        :                                       .stack 100h
+[   3]        :                                       
+[   4]        :                                       .data
+[   5]        :                                       ; ================= USER MENU =================
+[   6]    0100: 0D 0A 0D 0A 3D 3D 3D 20 52 45 4D 4F   menu        db 13,10,13,10,"=== REMOTE DATA SYSTEM ==="
+                54 45 20 44 41 54 41 20 53 59 53 54 
+                45 4D 20 3D 3D 3D                   
+[   7]    011E: 0D 0A 31 2E 20 49 6E 73 65 72 74 20   db 13,10,"1. Insert Data"
+                44 61 74 61                         
+[   8]    012E: 0D 0A 32 2E 20 44 69 73 70 6C 61 79   db 13,10,"2. Display Summary"
+                20 53 75 6D 6D 61 72 79             
+[   9]    0142: 0D 0A 33 2E 20 45 78 69 74            db 13,10,"3. Exit"
+[  10]    014B: 0D 0A 34 2E 20 55 70 64 61 74 65 20   db 13,10,"4. Update Record"
+                52 65 63 6F 72 64                   
+[  11]    015D: 0D 0A 35 2E 20 52 65 6D 6F 76 65 20   db 13,10,"5. Remove Record"
+                52 65 63 6F 72 64                   
+[  12]    016F: 0D 0A 53 65 6C 65 63 74 20 4F 70 74   db 13,10,"Select Option: $"
+                69 6F 6E 3A 20 24                   
+[  13]        :                                       
+[  14]    0181: 64 61 74 61 2E 74 78 74 00            filename    db "data.txt",0
+[  15]        :                                       
+[  16]        :                                       ; ================= INPUT PROMPTS =================
+[  17]    018A: 0D 0A 45 6E 74 65 72 20 53 65 72 69   msgSr       db 13,10,"Enter Serial No: $"
+                61 6C 20 4E 6F 3A 20 24             
+[  18]    019E: 0D 0A 45 6E 74 65 72 20 46 61 6D 69   msgFamInput db 13,10,"Enter Family Count: $"
+                6C 79 20 43 6F 75 6E 74 3A 20 24    
+[  19]    01B5: 0D 0A 45 6E 74 65 72 20 57 61 74 65   msgWatInput db 13,10,"Enter Water (Liters): $"
+                72 20 28 4C 69 74 65 72 73 29 3A 20 
+                24                                  
+[  20]    01CE: 0D 0A 45 6E 74 65 72 20 46 6C 6F 75   msgFloInput db 13,10,"Enter Flour (Kg): $"
+                72 20 28 4B 67 29 3A 20 24          
+[  21]    01E3: 0D 0A 45 6E 74 65 72 20 50 75 6C 73   msgPulInput db 13,10,"Enter Pulses (Kg): $"
+                65 73 20 28 4B 67 29 3A 20 24       
+[  22]        :                                       
+[  23]    01F9: 0D 0A 52 65 63 6F 72 64 20 53 61 76   msgSaved    db 13,10,"Record Saved Successfully!$"
+                65 64 20 53 75 63 63 65 73 73 66 75 
+                6C 6C 79 21 24                      
+[  24]    0216: 0D 0A 46 69 6C 65 20 45 72 72 6F 72   msgErr      db 13,10,"File Error!$"
+                21 24                               
+[  25]    0224: 0D 0A 4F 70 65 72 61 74 69 6F 6E 20   msgDone     db 13,10,"Operation Completed!$"
+                43 6F 6D 70 6C 65 74 65 64 21 24    
+[  26]    023B: 0D 0A 55 70 64 61 74 69 6E 67 20 52   msgUpd      db 13,10,"Updating Record...$"
+                65 63 6F 72 64 2E 2E 2E 24          
+[  27]    0250: 0D 0A 52 65 6D 6F 76 69 6E 67 20 52   msgDel      db 13,10,"Removing Record...$"
+                65 63 6F 72 64 2E 2E 2E 24          
+[  28]        :                                       
+[  29]        :                                       ; ================= OUTPUT LABELS =================
+[  30]    0265: 0D 0A 54 6F 74 61 6C 20 46 61 6D 69   msgFam      db 13,10,"Total Families: $"
+                6C 69 65 73 3A 20 24                
+[  31]    0278: 0D 0A 54 6F 74 61 6C 20 57 61 74 65   msgWat      db 13,10,"Total Water: $"
+                72 3A 20 24                         
+[  32]    0288: 0D 0A 54 6F 74 61 6C 20 46 6C 6F 75   msgFlo      db 13,10,"Total Flour: $"
+                72 3A 20 24                         
+[  33]    0298: 0D 0A 54 6F 74 61 6C 20 50 75 6C 73   msgPul      db 13,10,"Total Pulses: $"
+                65 73 3A 20 24                      
+[  34]        :                                       
+[  35]        :                                       ; ================= BUFFERS =================
+[  36]    02A9: 24 24 24 24 24 24 24 24 24 24 24 24   buffer      db 1000 dup('$')
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24 24 24 24 24 24 24 24 24 
+                24 24 24 24                         
+[  37]    0691: 32 00 00 00 00 00 00 00 00 00 00 00   input       db 50,?,50 dup(?)
+                00 00 00 00 00 00 00 00 00 00 00 00 
+                00 00 00 00 00 00 00 00 00 00 00 00 
+                00 00 00 00 00 00 00 00 00 00 00 00 
+                00 00 00 00                         
+[  38]    06C5: 2C                                    comma       db ","
+[  39]    06C6: 0D 0A                                 newline     db 13,10
+[  40]    06C8: 00 00                                 fileHandle  dw ?
+[  41]        :                                       
+[  42]        :                                       ; ================= TOTALS =================
+[  43]    06CA: 00 00                                 t_fam       dw 0
+[  44]    06CC: 00 00                                 t_wat       dw 0
+[  45]    06CE: 00 00                                 t_flr       dw 0
+[  46]    06D0: 00 00                                 t_pul       dw 0
+[  47]        :                                       
+[  48]        :                                       ; ================= PARSING =================
+[  49]    06D2: 00 00                                 curr_num    dw 0
+[  50]    06D4: 00                                    col_count   db 0
+[  51]        :                                       
+[  52]        :                                       .code
+[  53]    06E0:                                       main proc
+[  54]    06E0: B8 10 00                              mov ax,@data
+[  55]    06E3: 8E D8                                 mov ds,ax
+[  56]        :                                       
+[  57]        :                                       ; ================= MAIN MENU =================
+[  58]    06E5:                                       menu_loop:
+[  59]    06E5: BA 00 00                              lea dx, menu
+[  60]    06E8: B4 09                                 mov ah, 09h
+[  61]    06EA: CD 21                                 int 21h
+[  62]        :                                       
+[  63]    06EC: B4 01                                 mov ah, 01h
+[  64]    06EE: CD 21                                 int 21h
+[  65]    06F0: 2C 30                                 sub al, '0'
+[  66]        :                                       
+[  67]    06F2: 3C 01                                 cmp al, 1
+[  68]    06F4: 74 1E                                 je do_add
+[  69]    06F6: 3C 02                                 cmp al, 2
+[  70]    06F8: 75 03 E9 A7 00                        je do_totals
+[  71]    06FD: 3C 03                                 cmp al, 3
+[  72]    06FF: 75 03 E9 E6 01                        je do_exit
+[  73]    0704: 3C 04                                 cmp al, 4
+[  74]    0706: 75 03 E9 AD 01                        je do_update
+[  75]    070B: 3C 05                                 cmp al, 5
+[  76]    070D: 75 03 E9 BD 01                        je do_remove
+[  77]        :                                       
+[  78]    0712: EB D1                                 jmp menu_loop
+[  79]        :                                       
+[  80]        :                                       ; ================= ADD RECORD =================
+[  81]    0714:                                       do_add:
+[  82]    0714: B4 3D                                 mov ah, 3Dh
+[  83]    0716: B0 02                                 mov al, 2
+[  84]    0718: BA 81 00                              lea dx, filename
+[  85]    071B: CD 21                                 int 21h
+[  86]    071D: 73 0C                                 jnc file_ok
+[  87]        :                                       
+[  88]    071F: B4 3C                                 mov ah, 3Ch
+[  89]    0721: B9 00 00                              mov cx, 0
+[  90]    0724: BA 81 00                              lea dx, filename
+[  91]    0727: CD 21                                 int 21h
+[  92]    0729: 72 6F                                 jc file_error
+[  93]        :                                       
+[  94]    072B:                                       file_ok:
+[  95]    072B: A3 C8 05                              mov fileHandle, ax
+[  96]        :                                       
+[  97]    072E: B4 42                                 mov ah, 42h
+[  98]    0730: B0 02                                 mov al, 2
+[  99]    0732: 8B 1E C8 05                           mov bx, fileHandle
+[ 100]    0736: 33 C9                                 xor cx, cx
+[ 101]    0738: 33 D2                                 xor dx, dx
+[ 102]    073A: CD 21                                 int 21h
+[ 103]        :                                       
+[ 104]    073C: BA 8A 00                              lea dx, msgSr
+[ 105]    073F: B4 09                                 mov ah, 09h
+[ 106]    0741: CD 21                                 int 21h
+[ 107]    0743: E8 A8 01                              call GET_AND_SAVE
+[ 108]    0746: E8 BE 01                              call WRITE_COMMA
+[ 109]        :                                       
+[ 110]    0749: BA 9E 00                              lea dx, msgFamInput
+[ 111]    074C: B4 09                                 mov ah, 09h
+[ 112]    074E: CD 21                                 int 21h
+[ 113]    0750: E8 9B 01                              call GET_AND_SAVE
+[ 114]    0753: E8 B1 01                              call WRITE_COMMA
+[ 115]        :                                       
+[ 116]    0756: BA B5 00                              lea dx, msgWatInput
+[ 117]    0759: B4 09                                 mov ah, 09h
+[ 118]    075B: CD 21                                 int 21h
+[ 119]    075D: E8 8E 01                              call GET_AND_SAVE
+[ 120]    0760: E8 A4 01                              call WRITE_COMMA
+[ 121]        :                                       
+[ 122]    0763: BA CE 00                              lea dx, msgFloInput
+[ 123]    0766: B4 09                                 mov ah, 09h
+[ 124]    0768: CD 21                                 int 21h
+[ 125]    076A: E8 81 01                              call GET_AND_SAVE
+[ 126]    076D: E8 97 01                              call WRITE_COMMA
+[ 127]        :                                       
+[ 128]    0770: BA E3 00                              lea dx, msgPulInput
+[ 129]    0773: B4 09                                 mov ah, 09h
+[ 130]    0775: CD 21                                 int 21h
+[ 131]    0777: E8 74 01                              call GET_AND_SAVE
+[ 132]        :                                       
+[ 133]    077A: B4 40                                 mov ah, 40h
+[ 134]    077C: 8B 1E C8 05                           mov bx, fileHandle
+[ 135]    0780: B9 02 00                              mov cx, 2
+[ 136]    0783: BA C6 05                              lea dx, newline
+[ 137]    0786: CD 21                                 int 21h
+[ 138]        :                                       
+[ 139]    0788: B4 3E                                 mov ah, 3Eh
+[ 140]    078A: 8B 1E C8 05                           mov bx, fileHandle
+[ 141]    078E: CD 21                                 int 21h
+[ 142]        :                                       
+[ 143]    0790: BA F9 00                              lea dx, msgSaved
+[ 144]    0793: B4 09                                 mov ah, 09h
+[ 145]    0795: CD 21                                 int 21h
+[ 146]    0797: E9 4B FF                              jmp menu_loop
+[ 147]        :                                       
+[ 148]    079A:                                       file_error:
+[ 149]    079A: BA 16 01                              lea dx, msgErr
+[ 150]    079D: B4 09                                 mov ah, 09h
+[ 151]    079F: CD 21                                 int 21h
+[ 152]    07A1: E9 41 FF                              jmp menu_loop
+[ 153]        :                                       
+[ 154]        :                                       ; ================= SHOW TOTALS =================
+[ 155]    07A4:                                       do_totals:
+[ 156]    07A4: C7 06 CA 05 00 00                     mov t_fam,0
+[ 157]    07AA: C7 06 CC 05 00 00                     mov t_wat,0
+[ 158]    07B0: C7 06 CE 05 00 00                     mov t_flr,0
+[ 159]    07B6: C7 06 D0 05 00 00                     mov t_pul,0
+[ 160]    07BC: C7 06 D2 05 00 00                     mov curr_num,0
+[ 161]    07C2: C6 06 D4 05 00                        mov col_count,0
+[ 162]        :                                       
+[ 163]    07C7: B4 3D                                 mov ah, 3Dh
+[ 164]    07C9: B0 00                                 mov al, 0
+[ 165]    07CB: BA 81 00                              lea dx, filename
+[ 166]    07CE: CD 21                                 int 21h
+[ 167]    07D0: 72 C8                                 jc file_error
+[ 168]    07D2: A3 C8 05                              mov fileHandle, ax
+[ 169]        :                                       
+[ 170]    07D5: B4 3F                                 mov ah, 3Fh
+[ 171]    07D7: 8B 1E C8 05                           mov bx, fileHandle
+[ 172]    07DB: BA A9 01                              lea dx, buffer
+[ 173]    07DE: B9 E7 03                              mov cx, 999
+[ 174]    07E1: CD 21                                 int 21h
+[ 175]        :                                       
+[ 176]    07E3: 8B F0                                 mov si, ax
+[ 177]    07E5: C6 84 A9 01 24                        mov buffer[si], '$'
+[ 178]        :                                       
+[ 179]    07EA: B4 3E                                 mov ah, 3Eh
+[ 180]    07EC: 8B 1E C8 05                           mov bx, fileHandle
+[ 181]    07F0: CD 21                                 int 21h
+[ 182]        :                                       
+[ 183]    07F2: BE A9 01                              lea si, buffer
+[ 184]        :                                       
+[ 185]    07F5:                                       parse_loop:
+[ 186]    07F5: 8A 04                                 mov al, [si]
+[ 187]    07F7: 3C 24                                 cmp al, '$'
+[ 188]    07F9: 74 7F                                 je eof_hit
+[ 189]    07FB: 3C 2C                                 cmp al, ','
+[ 190]    07FD: 74 27                                 je comma_hit
+[ 191]    07FF: 3C 0D                                 cmp al, 13
+[ 192]    0801: 74 5F                                 je newline_hit
+[ 193]    0803: 3C 0A                                 cmp al, 10
+[ 194]    0805: 74 6F                                 je next_char
+[ 195]        :                                       
+[ 196]    0807: 3C 30                                 cmp al,'0'
+[ 197]    0809: 72 6B                                 jb next_char
+[ 198]    080B: 3C 39                                 cmp al,'9'
+[ 199]    080D: 77 67                                 ja next_char
+[ 200]        :                                       
+[ 201]    080F: 2C 30                                 sub al,'0'
+[ 202]    0811: B4 00                                 mov ah,0
+[ 203]    0813: 50                                    push ax
+[ 204]        :                                       
+[ 205]    0814: A1 D2 05                              mov ax,curr_num
+[ 206]    0817: BB 0A 00                              mov bx,10
+[ 207]    081A: F7 E3                                 mul bx
+[ 208]    081C: A3 D2 05                              mov curr_num,ax
+[ 209]        :                                       
+[ 210]    081F: 58                                    pop ax
+[ 211]    0820: 01 06 D2 05                           add curr_num,ax
+[ 212]    0824: EB 50                                 jmp next_char
+[ 213]        :                                       
+[ 214]    0826:                                       comma_hit:
+[ 215]    0826: 80 3E D4 05 01                        cmp col_count,1
+[ 216]    082B: 74 10                                 je add_fam
+[ 217]    082D: 80 3E D4 05 02                        cmp col_count,2
+[ 218]    0832: 74 12                                 je add_wat
+[ 219]    0834: 80 3E D4 05 03                        cmp col_count,3
+[ 220]    0839: 74 14                                 je add_flr
+[ 221]    083B: EB 19                                 jmp next_col
+[ 222]        :                                       
+[ 223]    083D:                                       add_fam:
+[ 224]    083D: A1 D2 05                              mov ax,curr_num
+[ 225]    0840: 01 06 CA 05                           add t_fam,ax
+[ 226]    0844: EB 10                                 jmp next_col
+[ 227]    0846:                                       add_wat:
+[ 228]    0846: A1 D2 05                              mov ax,curr_num
+[ 229]    0849: 01 06 CC 05                           add t_wat,ax
+[ 230]    084D: EB 07                                 jmp next_col
+[ 231]    084F:                                       add_flr:
+[ 232]    084F: A1 D2 05                              mov ax,curr_num
+[ 233]    0852: 01 06 CE 05                           add t_flr,ax
+[ 234]        :                                       
+[ 235]    0856:                                       next_col:
+[ 236]    0856: FE 06 D4 05                           inc col_count
+[ 237]    085A: C7 06 D2 05 00 00                     mov curr_num,0
+[ 238]    0860: EB 14                                 jmp next_char
+[ 239]        :                                       
+[ 240]    0862:                                       newline_hit:
+[ 241]    0862: A1 D2 05                              mov ax,curr_num
+[ 242]    0865: 01 06 D0 05                           add t_pul,ax
+[ 243]    0869: C7 06 D2 05 00 00                     mov curr_num,0
+[ 244]    086F: C6 06 D4 05 00                        mov col_count,0
+[ 245]    0874: EB 00                                 jmp next_char
+[ 246]        :                                       
+[ 247]    0876:                                       next_char:
+[ 248]    0876: 46                                    inc si
+[ 249]    0877: E9 7B FF                              jmp parse_loop
+[ 250]        :                                       
+[ 251]    087A:                                       eof_hit:
+[ 252]    087A: A1 D2 05                              mov ax,curr_num
+[ 253]    087D: 01 06 D0 05                           add t_pul,ax
+[ 254]        :                                       
+[ 255]    0881: BA 65 01                              lea dx,msgFam
+[ 256]    0884: B4 09                                 mov ah,09h
+[ 257]    0886: CD 21                                 int 21h
+[ 258]    0888: A1 CA 05                              mov ax,t_fam
+[ 259]    088B: E8 88 00                              call PRINT_AX
+[ 260]        :                                       
+[ 261]    088E: BA 78 01                              lea dx,msgWat
+[ 262]    0891: B4 09                                 mov ah,09h
+[ 263]    0893: CD 21                                 int 21h
+[ 264]    0895: A1 CC 05                              mov ax,t_wat
+[ 265]    0898: E8 7B 00                              call PRINT_AX
+[ 266]        :                                       
+[ 267]    089B: BA 88 01                              lea dx,msgFlo
+[ 268]    089E: B4 09                                 mov ah,09h
+[ 269]    08A0: CD 21                                 int 21h
+[ 270]    08A2: A1 CE 05                              mov ax,t_flr
+[ 271]    08A5: E8 6E 00                              call PRINT_AX
+[ 272]        :                                       
+[ 273]    08A8: BA 98 01                              lea dx,msgPul
+[ 274]    08AB: B4 09                                 mov ah,09h
+[ 275]    08AD: CD 21                                 int 21h
+[ 276]    08AF: A1 D0 05                              mov ax,t_pul
+[ 277]    08B2: E8 61 00                              call PRINT_AX
+[ 278]        :                                       
+[ 279]    08B5: E9 2D FE                              jmp menu_loop
+[ 280]        :                                       
+[ 281]        :                                       ; ================= UPDATE RECORD =================
+[ 282]    08B8:                                       do_update:
+[ 283]    08B8: BA 3B 01                              lea dx, msgUpd
+[ 284]    08BB: B4 09                                 mov ah, 09h
+[ 285]    08BD: CD 21                                 int 21h
+[ 286]        :                                       
+[ 287]    08BF: E8 0D 00                              call do_remove
+[ 288]    08C2: E8 4F FE                              call do_add
+[ 289]        :                                       
+[ 290]    08C5: BA 24 01                              lea dx, msgDone
+[ 291]    08C8: B4 09                                 mov ah, 09h
+[ 292]    08CA: CD 21                                 int 21h
+[ 293]    08CC: E9 16 FE                              jmp menu_loop
+[ 294]        :                                       
+[ 295]        :                                       ; ================= REMOVE RECORD =================
+[ 296]    08CF:                                       do_remove:
+[ 297]    08CF: BA 50 01                              lea dx, msgDel
+[ 298]    08D2: B4 09                                 mov ah, 09h
+[ 299]    08D4: CD 21                                 int 21h
+[ 300]        :                                       
+[ 301]    08D6: B4 3C                                 mov ah, 3Ch
+[ 302]    08D8: B9 00 00                              mov cx, 0
+[ 303]    08DB: BA 81 00                              lea dx, filename
+[ 304]    08DE: CD 21                                 int 21h
+[ 305]        :                                       
+[ 306]    08E0: BA 24 01                              lea dx, msgDone
+[ 307]    08E3: B4 09                                 mov ah, 09h
+[ 308]    08E5: CD 21                                 int 21h
+[ 309]    08E7: E9 FB FD                              jmp menu_loop
+[ 310]        :                                       
+[ 311]        :                                       ; ================= EXIT =================
+[ 312]    08EA:                                       do_exit:
+[ 313]    08EA: B4 4C                                 mov ah, 4Ch
+[ 314]    08EC: CD 21                                 int 21h
+[ 315]        :                                       main endp
+[ 316]        :                                       
+[ 317]        :                                       ; ================= PROCEDURES =================
+[ 318]    08EE:                                       GET_AND_SAVE proc
+[ 319]    08EE: BA 91 05                              lea dx,input
+[ 320]    08F1: B4 0A                                 mov ah,0Ah
+[ 321]    08F3: CD 21                                 int 21h
+[ 322]        :                                       
+[ 323]    08F5: B4 40                                 mov ah,40h
+[ 324]    08F7: 8B 1E C8 05                           mov bx,fileHandle
+[ 325]    08FB: 32 ED                                 xor ch,ch
+[ 326]    08FD: 8A 0E 92 05                           mov cl,input+1
+[ 327]    0901: BA 93 05                              lea dx,input+2
+[ 328]    0904: CD 21                                 int 21h
+[ 329]    0906: C3                                    ret
+[ 330]        :                                       GET_AND_SAVE endp
+[ 331]        :                                       
+[ 332]    0907:                                       WRITE_COMMA proc
+[ 333]    0907: B4 40                                 mov ah,40h
+[ 334]    0909: 8B 1E C8 05                           mov bx,fileHandle
+[ 335]    090D: B9 01 00                              mov cx,1
+[ 336]    0910: BA C5 05                              lea dx,comma
+[ 337]    0913: CD 21                                 int 21h
+[ 338]    0915: C3                                    ret
+[ 339]        :                                       WRITE_COMMA endp
+[ 340]        :                                       
+[ 341]    0916:                                       PRINT_AX proc
+[ 342]    0916: 50                                    push ax
+[ 343]    0917: 53                                    push bx
+[ 344]    0918: 51                                    push cx
+[ 345]    0919: 52                                    push dx
+[ 346]        :                                       
+[ 347]    091A: B9 00 00                              mov cx,0
+[ 348]    091D: BB 0A 00                              mov bx,10
+[ 349]    0920:                                       div1:
+[ 350]    0920: 33 D2                                 xor dx,dx
+[ 351]    0922: F7 F3                                 div bx
+[ 352]    0924: 52                                    push dx
+[ 353]    0925: 41                                    inc cx
+[ 354]    0926: 3D 00 00                              cmp ax,0
+[ 355]    0929: 75 F5                                 jne div1
+[ 356]    092B:                                       print1:
+[ 357]    092B: 5A                                    pop dx
+[ 358]    092C: 80 C2 30                              add dl,'0'
+[ 359]    092F: B4 02                                 mov ah,02h
+[ 360]    0931: CD 21                                 int 21h
+[ 361]    0933: E2 F6                                 loop print1
+[ 362]        :                                       
+[ 363]    0935: 5A                                    pop dx
+[ 364]    0936: 59                                    pop cx
+[ 365]    0937: 5B                                    pop bx
+[ 366]    0938: 58                                    pop ax
+[ 367]    0939: C3                                    ret
+[ 368]        :                                       PRINT_AX endp
+[ 369]        :                                       
+[ 370]        :                                       end main
+[ 371]        :                                       
+ 
+===================================================================================================
+ 
+EXE HEADER - bytes from 0000 to 01FF inclusive.
+
+0000: 4D      -   exe signature (M)
+0001: 5A      -   exe signature (Z)
+0002: 3A      -   bytes on last page (l.byte)
+0003: 01      -   bytes on last page (h.byte)
+0004: 06      -   512 byte pages in file (l.byte)
+0005: 00      -   512 byte pages in file (h.byte)
+0006: 01      -   relocations (l.byte)
+0007: 00      -   relocations (h.byte)
+0008: 20      -   paragraphs in header (l.byte)
+0009: 00      -   paragraphs in header (h.byte)
+000A: 00      -   minimum memory (l.byte)
+000B: 00      -   minimum memory (h.byte)
+000C: FF      -   maximum memory (l.byte)
+000D: FF      -   maximum memory (h.byte)
+000E: 00      -   SS - stack segment (l.byte)
+000F: 00      -   SS - stack segment (h.byte)
+0010: 00      -   SP - stack pointer (l.byte)
+0011: 01      -   SP - stack pointer (h.byte)
+0012: 84      -   check sum (l.byte)
+0013: AC      -   check sum (h.byte)
+0014: 00      -   IP - instruction pointer (l.byte)
+0015: 00      -   IP - instruction pointer (h.byte)
+0016: 6E      -   CS - code segment (l.byte)
+0017: 00      -   CS - code segment (h.byte)
+0018: 1E      -   relocation table adress (l.byte)
+0019: 00      -   relocation table adress (h.byte)
+001A: 00      -   overlay number (l.byte)
+001B: 00      -   overlay number (h.byte)
+001C: 01      -   signature (l.byte)
+001D: 00      -   signature (h.byte)
+001E: 01      -   relocation table - offset inside segment (l.byte)
+001F: 00      -   relocation table - offset inside segment (h.byte)
+0020: 6E      -   relocation table - segment anchor (l.byte)
+0021: 00      -   relocation table - segment anchor (h.byte)
+0022 to 01FF  -   reserved relocation area  (00) 
+
+
+
+
+===================================================================================================

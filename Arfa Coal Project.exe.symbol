@@ -1,0 +1,61 @@
+< THE SYMBOL TABLE >  Arfa Coal Project.exe  --  emu8086 assembler version: 4.08 
+===================================================================================================
+Name                     	Offset    	Size      	Type      	Segment   
+===================================================================================================
+STACK                    	00000     	-5        	SEGMENT   	(ITSELF)  
+DATA                     	00010     	-5        	SEGMENT   	(ITSELF)  
+MENU                     	00000     	1         	VAR       	data      
+FILENAME                 	00081     	1         	VAR       	data      
+MSGSR                    	0008A     	1         	VAR       	data      
+MSGFAMINPUT              	0009E     	1         	VAR       	data      
+MSGWATINPUT              	000B5     	1         	VAR       	data      
+MSGFLOINPUT              	000CE     	1         	VAR       	data      
+MSGPULINPUT              	000E3     	1         	VAR       	data      
+MSGSAVED                 	000F9     	1         	VAR       	data      
+MSGERR                   	00116     	1         	VAR       	data      
+MSGDONE                  	00124     	1         	VAR       	data      
+MSGUPD                   	0013B     	1         	VAR       	data      
+MSGDEL                   	00150     	1         	VAR       	data      
+MSGFAM                   	00165     	1         	VAR       	data      
+MSGWAT                   	00178     	1         	VAR       	data      
+MSGFLO                   	00188     	1         	VAR       	data      
+MSGPUL                   	00198     	1         	VAR       	data      
+BUFFER                   	001A9     	1         	VAR       	data      
+INPUT                    	00591     	1         	VAR       	data      
+COMMA                    	005C5     	1         	VAR       	data      
+NEWLINE                  	005C6     	1         	VAR       	data      
+FILEHANDLE               	005C8     	2         	VAR       	data      
+T_FAM                    	005CA     	2         	VAR       	data      
+T_WAT                    	005CC     	2         	VAR       	data      
+T_FLR                    	005CE     	2         	VAR       	data      
+T_PUL                    	005D0     	2         	VAR       	data      
+CURR_NUM                 	005D2     	2         	VAR       	data      
+COL_COUNT                	005D4     	1         	VAR       	data      
+CODE                     	0006E     	-5        	SEGMENT   	(ITSELF)  
+MAIN                     	00000     	-1        	NEAR      	code      
+MENU_LOOP                	00005     	-1        	LABEL     	code      
+DO_ADD                   	00034     	-1        	LABEL     	code      
+FILE_OK                  	0004B     	-1        	LABEL     	code      
+FILE_ERROR               	000BA     	-1        	LABEL     	code      
+DO_TOTALS                	000C4     	-1        	LABEL     	code      
+PARSE_LOOP               	00115     	-1        	LABEL     	code      
+COMMA_HIT                	00146     	-1        	LABEL     	code      
+ADD_FAM                  	0015D     	-1        	LABEL     	code      
+ADD_WAT                  	00166     	-1        	LABEL     	code      
+ADD_FLR                  	0016F     	-1        	LABEL     	code      
+NEXT_COL                 	00176     	-1        	LABEL     	code      
+NEWLINE_HIT              	00182     	-1        	LABEL     	code      
+NEXT_CHAR                	00196     	-1        	LABEL     	code      
+EOF_HIT                  	0019A     	-1        	LABEL     	code      
+DO_UPDATE                	001D8     	-1        	LABEL     	code      
+DO_REMOVE                	001EF     	-1        	LABEL     	code      
+DO_EXIT                  	0020A     	-1        	LABEL     	code      
+GET_AND_SAVE             	0020E     	-1        	NEAR      	code      
+WRITE_COMMA              	00227     	-1        	NEAR      	code      
+PRINT_AX                 	00236     	-1        	NEAR      	code      
+DIV1                     	00240     	-1        	LABEL     	code      
+PRINT1                   	0024B     	-1        	LABEL     	code      
+===================================================================================================
+[ 02/02/2026  --  18:27:47 ] 
+< END >
+ 
